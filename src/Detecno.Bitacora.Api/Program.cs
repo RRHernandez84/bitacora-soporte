@@ -1,10 +1,14 @@
 using System.Text.Json.Serialization;
+using Detecno.Bitacora.Api.Endpoints;
+using Detecno.Bitacora.Application;
 using Detecno.Bitacora.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Servicios
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddApplication();
+builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
 builder.Services.ConfigureHttpJsonOptions(options =>
 {
@@ -28,6 +32,8 @@ app.UseHttpsRedirection();
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }))
     .WithName("GetHealth")
     .WithSummary("Verifica que la API esté disponible.");
+
+app.MapSupportRequestEndpoints();
 
 app.Run();
 

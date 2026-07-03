@@ -1,3 +1,4 @@
+using Detecno.Bitacora.Application.Abstractions;
 using Detecno.Bitacora.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -11,7 +12,7 @@ namespace Detecno.Bitacora.Infrastructure;
 public static class DependencyInjection
 {
     /// <summary>
-    /// Agrega el <see cref="AppDbContext"/> configurado con SQLite.
+    /// Agrega el <see cref="AppDbContext"/> configurado con SQLite y el repositorio de solicitudes.
     /// </summary>
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
@@ -19,6 +20,7 @@ public static class DependencyInjection
             ?? throw new InvalidOperationException("No se encontró la cadena de conexión 'DefaultConnection'.");
 
         services.AddDbContext<AppDbContext>(options => options.UseSqlite(connectionString));
+        services.AddScoped<ISupportRequestRepository, SupportRequestRepository>();
 
         return services;
     }
