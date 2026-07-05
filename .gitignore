@@ -1,0 +1,17 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+*.user
+*.suo
+
+# Base de datos local SQLite (se genera con dotnet ef database update)
+*.db
+*.db-shm
+*.db-wal
+
+# Logs
+*.log
